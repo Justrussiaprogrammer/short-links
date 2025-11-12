@@ -9,8 +9,9 @@ import (
 	"net/http"
 	"strings"
 
-	"short-link/internal/db"
-	"short-link/internal/shorterer"
+	"github.com/Justrussiaprogrammer/short-links/internal/shorterer"
+
+	"github.com/Justrussiaprogrammer/short-links/internal/db"
 )
 
 const MaxAttempts = 5

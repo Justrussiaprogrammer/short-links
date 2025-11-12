@@ -38,24 +38,45 @@
 
 POST /api/shorten - cоздаёт короткую ссылку
 
-Пример запроса:
+Примеры запросов на сервер:
+
+```
+curl -s -X POST http://localhost:8080/api/shorten \
+   -H "Content-Type: application/json" \
+   -d '{"url": "https://example.com"}'
+```
+
+```
+curl -s -X POST http://localhost:8080/api/shorten \
+   -H "Content-Type: application/json" \
+   -d {"url": "https://example.com/long/page",
+      "length": 8,
+      "allowed_chars": "abcdefghijklmnopqrstuvwxyz0123456789-_"}
+```
+
+Примеры ответов:
 
 ```
 {
-  "url": "https://example.com/long/page",
-  "length": 8,
-  "allowed_chars": "abcdefghijklmnopqrstuvwxyz0123456789-_"
+   "short_url": "http://localhost:8080/r/abc123",
+   "code": "abc123"
 }
 ```
 
-Пример ответа:
-
 ```
 {
-  "short_url": "http://localhost:8080/r/Ab3dE1fG",
-  "code": "Ab3dE1fG"
+   "short_url": "http://localhost:8080/r/Ab3dE1fG",
+   "code": "Ab3dE1fG"
 }
 ```
 
 GET /r/{code}
 Перенаправляет на оригинальный адрес.
+
+## Запуск Docker
+
+Для запуска необходимо выполонить команду:
+
+```
+cp .env.example .env.docker && sudo docker compose up --build
+```

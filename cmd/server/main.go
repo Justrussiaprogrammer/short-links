@@ -8,9 +8,9 @@ import (
 	"os/signal"
 	"time"
 
-	"short-link/internal/api"
-	"short-link/internal/config"
-	"short-link/internal/db"
+	"github.com/Justrussiaprogrammer/short-links/internal/api"
+	"github.com/Justrussiaprogrammer/short-links/internal/config"
+	"github.com/Justrussiaprogrammer/short-links/internal/db"
 )
 
 type statusRecorder struct {

@@ -32,7 +32,12 @@ func ValidateURL(raw string) error {
 	if err != nil || u.Scheme == "" || u.Host == "" {
 		return errors.New("некорректный URL")
 	}
-	return nil
+	switch strings.ToLower(u.Scheme) {
+	case "http", "https":
+		return nil
+	default:
+		return errors.New("поддерживаются только http/https")
+	}
 }
 
 func ValidateAlphabet(alphabet string) error {
